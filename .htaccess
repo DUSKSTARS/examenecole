@@ -1,0 +1,9 @@
+Options -Indexes
+
+<FilesMatch "^(composer\.(json|lock)|README\.md|cfriimanager\.sql|\.gitignore|\.editorconfig|\.gitattributes)$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(src|config|storage|vendor)/ - [F,L,NC]
+RewriteRule ^\.git/ - [F,L,NC]
